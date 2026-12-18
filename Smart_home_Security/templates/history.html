@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="toolbar"><input id="hq" type="search" placeholder="Search by name" aria-label="Search"><select id="hs" aria-label="Status"><option value="">All results</option><option value="authorized">Authorized</option><option value="unauthorized">Unauthorized</option></select><button class="btn ghost" id="csv"><i data-i="download"></i>Export CSV</button></div>
+<section class="card">{% set limit=200 %}{% include "_activity.html" %}</section>
+{% endblock %}

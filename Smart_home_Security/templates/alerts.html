@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block content %}
+<div class="toolbar"><select id="atype" aria-label="Filter"><option value="">All alerts</option><option value="unauthorized">Unauthorized person</option><option value="new_face">New face</option><option value="otp">OTP required</option><option value="camera">Camera disconnected</option><option value="email">Gmail alert sent</option><option value="warning">Security warning</option></select><span style="flex:1"></span><button class="btn ghost" id="readAll"><i data-i="check"></i>Mark all as read</button></div>
+<section class="card">{% set limit=100 %}{% include "_alerts.html" %}</section>
+{% endblock %}

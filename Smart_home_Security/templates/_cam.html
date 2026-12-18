@@ -1,0 +1,12 @@
+<section class="card" id="camcard">
+ <h2><i data-i="camera"></i>Live Camera Monitoring<span class="sp"></span><span class="badge b-info" id="engineTag">Engine: checking</span></h2>
+ <div class="cam {{ camclass|default('') }}" id="cam">
+  <video autoplay muted playsinline></video><canvas></canvas>
+  <span class="tag t-live off" id="liveTag"><i></i>LIVE</span>
+  <span class="tag t-time" id="camTime">--</span>
+  <span class="tag t-state"><span id="camStatus">Camera offline</span><span style="opacity:.4">|</span><span id="faceStatus">No face detected</span></span>
+  <span class="tag t-conf">Confidence <b id="confVal">—</b></span>
+  <button class="shot" id="shot" aria-label="Capture snapshot" title="Capture snapshot"><i data-i="camera"></i></button>
+  <div class="cam-msg" id="camMsg"><i data-i="alert"></i><p id="camMsgText"></p><button class="btn" id="camRetry">Retry camera</button></div>
+ </div>
+</section>

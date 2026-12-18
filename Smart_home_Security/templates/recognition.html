@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<div class="grid g-main">{% include "_cam.html" %}{% include "_results.html" %}</div>
+<section class="card" style="margin-bottom:20px"><h2><i data-i="scan"></i>Recognition Engine</h2>
+ <div class="kvl"><span>Engine</span><b id="eng">Checking…</b></div>
+ <div class="kvl"><span>Enrolled faces</span><b data-stat="users">—</b></div>
+ <div id="engHelp" class="empty" hidden style="align-items:flex-start;text-align:left;padding:14px 0 0">Install the optional engine on the server, then restart the app:<code style="background:#02040a;padding:8px 12px;border-radius:8px;color:var(--cyan)">pip install face_recognition numpy Pillow</code>Until then the camera, browser face detection, alerts, OTP and enrollment still work, but names cannot be matched.</div>
+</section>
+<section class="card"><h2><i data-i="clock"></i>Latest Recognitions</h2>{% set limit=10 %}{% include "_activity.html" %}</section>
+{% endblock %}

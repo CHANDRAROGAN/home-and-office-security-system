@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+<div class="grid g-2">
+ <section class="card"><h2><i data-i="sliders"></i>Camera &amp; recognition</h2>
+  <div class="fld"><label for="cdev">Camera device</label><select id="cdev"><option value="">Default camera</option></select></div>
+  <div class="fld"><label for="cint">Scan interval: <b id="cintv"></b> s</label><input id="cint" type="range" min="1" max="10" step="1"></div>
+  <div class="fld"><label for="ctol">Match strictness (tolerance): <b id="ctolv"></b></label><input id="ctol" type="range" min="0.35" max="0.65" step="0.01"></div>
+  <small style="color:var(--muted)">Lower tolerance = stricter matching (fewer false accepts). Default 0.50.</small>
+  <div class="row" style="margin-top:12px"><div class="m"><b>Start camera automatically</b><small>Open the webcam when a monitoring page loads</small></div><button class="tgl" id="cauto" role="switch" aria-label="Auto start"></button></div>
+  <button class="btn" id="csave" style="margin-top:8px">Save settings</button>
+ </section>
+ <section class="card"><h2><i data-i="camera"></i>Camera status</h2>
+  <div class="kvl"><span>Browser camera API</span><b id="ccap">—</b></div><div class="kvl"><span>Detected cameras</span><b id="ccount">—</b></div><div class="kvl"><span>Browser face detection</span><b id="cfd">—</b></div>
+  <button class="btn ghost" id="ctest" style="margin-top:12px">Request camera access</button></section>
+</div>
+{% endblock %}

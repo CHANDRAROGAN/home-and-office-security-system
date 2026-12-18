@@ -1,0 +1,15 @@
+{% extends "base.html" %}{% block content %}
+{% include "_stats.html" %}
+<div class="grid g-main">
+ {% set camclass='tall' %}{% include "_cam.html" %}
+ {% include "_results.html" %}
+</div>
+<div class="grid g-3">
+ <section class="card"><h2><i data-i="clock"></i>Recent Security Activity<span class="sp"></span><a class="btn ghost sm" href="/history">View all</a></h2>{% set limit=8 %}{% include "_activity.html" %}</section>
+ <section class="stack">
+  <section class="card"><h2><i data-i="bell"></i>Security Alerts<span class="sp"></span><a class="btn ghost sm" href="/alerts">View all</a></h2>{% set limit=6 %}{% include "_alerts.html" %}</section>
+  {% include "_otp.html" %}
+ </section>
+</div>
+{% include "_charts.html" %}
+{% endblock %}

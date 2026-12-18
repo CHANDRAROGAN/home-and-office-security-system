@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{{ title }} · Smart Security System</title>
+  <script>try{if(localStorage.getItem('ss_mini')==='1')document.documentElement.classList.add('mini')}catch(e){}</script>
+  <link rel="stylesheet" href="{{ url_for('static', filename='soc.css') }}">
+</head>
+<body data-page="{{ page }}">
+<aside class="side" id="side">
+  <a class="brand" href="/"><span class="mark"><i data-i="shield"></i></span><div><b>SMART SECURITY<br>SYSTEM</b><small>SOC CONSOLE</small></div></a>
+  <nav aria-label="Main">
+    {% for key, label, href, icon, t in PAGES %}<a href="{{ href }}" class="{{ 'on' if key == page }}" title="{{ label }}"><i data-i="{{ icon }}"></i><span class="lbl">{{ label }}</span></a>{% endfor %}
+  </nav>
+  <button class="collapse" id="collapse" aria-label="Collapse sidebar"><i data-i="chevron-left"></i><span class="lbl">Collapse</span></button>
+</aside>
+<div class="scrim" id="scrim"></div>
+<div class="shell">
+  <header class="hdr">
+    <button class="burger" id="burger" aria-label="Menu"><i data-i="menu"></i></button>
+    <h1>{{ title }}</h1><span class="sp"></span>
+    <div class="chip sys" id="sys"><i class="dot"></i><span>Checking…</span></div>
+    <div class="dt"><b id="htime">--:--:--</b><span id="hdate">--</span></div>
+    <a class="bell" href="/alerts" aria-label="Security alerts"><i data-i="bell"></i><span class="n" id="bellN" hidden>0</span></a>
+    <a class="admin" href="/admin"><span class="av"><i data-i="user"></i></span><div><b id="adminName">Administrator</b><small>Admin</small></div></a>
+  </header>
+  <main class="content">{% block content %}{% endblock %}</main>
+</div>
+<div class="toast" id="toast" role="status"></div>
+<script src="{{ url_for('static', filename='soc.js') }}"></script>
+</body>
+</html>

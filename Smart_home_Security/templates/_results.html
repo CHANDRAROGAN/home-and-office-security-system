@@ -1,0 +1,14 @@
+<div class="grid" style="gap:20px">
+ <section class="res idle ok" id="resAuth">
+  <div class="hd"><span class="dot" id="resAuthDot"></span>AUTHORIZED</div>
+  <div class="body"><div class="face" id="resAuthFace"><i data-i="user"></i></div>
+   <div><div class="nm" id="resAuthName">Waiting for a registered face</div><div class="kv">Recognition: <b id="resAuthRes">—</b><br>Detected: <b id="resAuthTs">—</b></div></div></div>
+  <div class="verdict"><i data-i="check"></i><span id="resAuthMsg">No authorized access yet</span></div>
+ </section>
+ <section class="res idle bad" id="resBad">
+  <div class="hd"><span class="dot" id="resBadDot"></span>UNAUTHORIZED<span style="flex:1"></span><span class="badge b-bad" id="resBadAlert" hidden>Security alert</span></div>
+  <div class="body"><div class="face" id="resBadFace"><i data-i="ban"></i></div>
+   <div><div class="nm" id="resBadName">No unauthorized face</div><div class="kv">Recognition: <b id="resBadRes">—</b><br>Detected: <b id="resBadTs">—</b></div></div></div>
+  <div class="verdict"><i data-i="ban"></i><span id="resBadMsg">No denied attempts yet</span></div>
+ </section>
+</div>

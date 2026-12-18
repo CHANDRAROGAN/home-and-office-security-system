@@ -1,0 +1,5 @@
+<div class="grid g-stats" id="stats">
+ {% for id,label,icon,c in [('users','Total Registered Users','users','var(--cyan)'),('authorized','Authorized Access','check','var(--green)'),('unauthorized','Unauthorized Attempts','ban','var(--red)'),('alerts','Total Security Alerts','bell','var(--amber)'),('cameras','Active Cameras','camera','var(--violet)')] %}
+ <div class="card stat" style="--c:{{ c }}"><span class="ico"><i data-i="{{ icon }}"></i></span><div><b data-stat="{{ id }}" class="skel">0000</b><span>{{ label }}</span></div></div>
+ {% endfor %}
+</div>

@@ -1,0 +1,7 @@
+.env
+database.db
+logs/
+.secret_key
+__pycache__/
+static/faces/*
+static/captures/*

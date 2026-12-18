@@ -1,0 +1,11 @@
+<section class="card" id="otpcard">
+ <h2><i data-i="key"></i>Administrator OTP Verification</h2>
+ <p style="color:var(--muted)">A one-time code is generated on the server and delivered to the administrator. It is never shown in the browser.</p>
+ <div class="otp" id="otpbox">{% for i in range(6) %}<input inputmode="numeric" maxlength="1" autocomplete="one-time-code" aria-label="Digit {{ i+1 }}">{% endfor %}</div>
+ <div class="status-line" id="otpStatus"><span class="badge b-warn">Not verified</span></div>
+ <div style="display:flex;gap:10px;flex-wrap:wrap;align-items:center">
+  <button class="btn" id="otpVerify">Verify code</button>
+  <button class="btn ghost" id="otpSend">Send OTP</button>
+  <span style="color:var(--muted)">Expires in <span class="cd" id="otpCd">--:--</span></span>
+ </div>
+</section>

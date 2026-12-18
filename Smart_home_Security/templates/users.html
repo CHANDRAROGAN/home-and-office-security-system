@@ -1,0 +1,14 @@
+{% extends "base.html" %}{% block content %}
+<div class="grid g-3">
+ <section class="card"><h2><i data-i="users"></i>Registered Users</h2><div class="ugrid" id="userlist"></div></section>
+ <section class="card"><h2><i data-i="plus"></i>Enroll a face</h2>
+  <form id="enroll">
+   <div class="fld"><label for="en">Full name</label><input id="en" name="name" required maxlength="60"></div>
+   <div class="fld"><label for="er">Role</label><select id="er" name="role"><option>Employee</option><option>Family</option><option>Admin</option><option>Visitor</option></select></div>
+   <div class="fld"><label for="ef">Face photo</label><input id="ef" type="file" accept="image/*"></div>
+   <img id="epv" alt="" hidden style="width:120px;height:120px;object-fit:cover;border-radius:14px;margin-bottom:14px;border:1px solid var(--line)">
+   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn" type="submit">Register user</button><button class="btn ghost" type="button" id="egrab">Use webcam</button></div>
+  </form>
+ </section>
+</div>
+{% endblock %}

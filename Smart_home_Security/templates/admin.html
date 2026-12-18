@@ -1,0 +1,20 @@
+{% extends "base.html" %}{% block content %}
+<div class="lock" id="lockBanner" hidden><i data-i="key"></i><div><b>Changes are locked</b><br><small>Verify an OTP to edit settings. </small><a class="link" href="/otp" style="color:var(--cyan)">Go to OTP verification</a></div></div>
+<div class="grid g-2">
+ <section class="card"><h2><i data-i="settings"></i>Administrator</h2>
+  <form id="aform"><div class="fld"><label for="an">Administrator name</label><input id="an" name="admin_name" maxlength="40"></div>
+  <div class="fld"><label for="ae">Administrator email (OTP codes &amp; security alerts)</label><input id="ae" name="otp_email" type="email" placeholder="admin@example.com"></div>
+  <div class="fld"><label for="ac">Alert email cooldown (seconds, 10–3600)</label><input id="ac" name="alert_cooldown" type="number" min="10" max="3600" step="1"></div>
+  <button class="btn" type="submit">Save changes</button></form>
+  <p style="color:var(--muted);margin-top:12px;font-size:12.5px">Gmail credentials are read from the server environment (<code>.env</code>) and are never shown here. Without them, OTP codes are printed in the server console and no alert emails are sent.</p>
+ </section>
+ <section class="card"><h2><i data-i="activity"></i>System diagnostics</h2>
+  <div class="kvl"><span>API</span><b id="dApi">—</b></div><div class="kvl"><span>Face recognition engine</span><b id="dEng">—</b></div><div class="kvl"><span>Registered users</span><b data-stat="users">—</b></div>
+  <div class="kvl"><span>OTP delivery</span><b id="dOtp">—</b></div><div class="kvl"><span>Camera (this browser)</span><b id="dCam">—</b></div>
+  <h2 style="margin-top:20px"><i data-i="mail"></i>Gmail security alerts</h2>
+  <div class="kvl"><span>SMTP</span><b id="mSmtp">—</b></div><div class="kvl"><span>Alert recipient</span><b id="mTo">—</b></div><div class="kvl"><span>Cooldown</span><b id="mCd">—</b></div><div class="kvl"><span>Last email</span><b id="mLast" style="text-align:right">—</b></div>
+  <button class="btn ghost" id="mTest" style="margin:12px 0 4px"><i data-i="mail"></i>Send test email</button>
+  <h2 style="margin-top:20px"><i data-i="trash"></i>Data</h2><button class="btn red" id="clearLog"><i data-i="trash"></i>Clear access history</button>
+ </section>
+</div>
+{% endblock %}

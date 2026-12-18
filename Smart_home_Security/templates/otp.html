@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<div class="grid g-2">{% include "_otp.html" %}
+ <section class="card"><h2><i data-i="shield"></i>How it works</h2>
+  <div class="row"><div class="m"><b>Generated on the server</b><small>Six random digits, stored only as a salted hash.</small></div></div>
+  <div class="row"><div class="m"><b>Short lived</b><small>Expires after 2 minutes. Five wrong tries invalidate it.</small></div></div>
+  <div class="row"><div class="m"><b>Unlocks admin changes</b><small>A verified session lasts 10 minutes and is required to edit Admin Settings or clear history.</small></div></div>
+  <div class="row"><div class="m"><b>Delivery</b><small id="otpChannel">—</small></div></div>
+ </section></div>
+{% endblock %}
